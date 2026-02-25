@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy Policy for Lexiom by The Differential">
+    <title>Privacy Policy - Lexiom</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.95;
+            font-size: 1.1em;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        main {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        h3 {
+            color: #555;
+            font-size: 1.4em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .last-updated {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+            color: #0066cc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 30px 20px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="../" class="back-link">&larr; Back to Lexiom</a>
+            <h1>Privacy Policy</h1>
+            <p>Lexiom by The Differential</p>
+        </header>
+
+        <main>
+            <div class="last-updated">
+                <strong>Last Updated:</strong> February 26, 2026
+            </div>
+
+            <h2>Introduction</h2>
+            <p>Lexiom ("we", "our", or "the app") is a vocabulary acquisition app that helps you learn words and phrases through AI-enriched flashcards and spaced repetition. This Privacy Policy explains how we collect, use, and safeguard your information.</p>
+
+            <div class="highlight">
+                <p><strong>Privacy-First Design:</strong> Lexiom uses anonymous, per-device authentication. We do not collect your name, email address, or any personally identifiable information. You never need to create an account or sign in.</p>
+            </div>
+
+            <h2>Information We Collect</h2>
+
+            <h3>1. Anonymous Device Identifier</h3>
+            <p>When you first use the app, we generate a random, anonymous device identifier stored securely in your device's Keychain. This identifier:</p>
+            <ul>
+                <li><strong>Contains no personal information:</strong> It is a randomly generated string that cannot be traced back to you.</li>
+                <li><strong>Is used for authentication:</strong> It allows our backend to verify requests and enforce rate limits without knowing who you are.</li>
+                <li><strong>Is verified cryptographically:</strong> We use Apple's AppTransaction API to verify that requests come from a legitimate copy of the app.</li>
+            </ul>
+
+            <h3>2. Vocabulary Data</h3>
+            <p>The words, phrases, and sentences you add to Lexiom are stored locally on your device using Apple's SwiftData framework.</p>
+            <ul>
+                <li><strong>iCloud Sync:</strong> If you have iCloud enabled, your card data (including AI-generated definitions, examples, and audio) syncs across your devices via Apple's CloudKit. This data is stored in your personal iCloud account and is governed by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</li>
+                <li><strong>We do not store your cards:</strong> Your vocabulary data is never stored on our servers. It exists only on your devices and in your iCloud account.</li>
+            </ul>
+
+            <h3>3. Text Sent for AI Processing</h3>
+            <p>To enrich your flashcards, we send the words and phrases you add (and optional context sentences) to our backend server, which forwards them to AI services:</p>
+            <ul>
+                <li><strong>Enrichment (Google Gemini):</strong> Your word/phrase and optional context sentence are sent to Google's Gemini API to generate definitions, example sentences, cloze deletions, and morphology hints. No personal data is included in these requests.</li>
+                <li><strong>Pronunciation (OpenAI TTS):</strong> The headword and example sentence text are sent to OpenAI's text-to-speech API to generate pronunciation audio. No personal data is included.</li>
+                <li><strong>Transient processing:</strong> Text is processed in real-time and is not stored on our servers or by the AI providers beyond their standard processing.</li>
+            </ul>
+
+            <h3>4. Subscription Data</h3>
+            <ul>
+                <li><strong>Payments:</strong> All subscription transactions are processed directly by Apple via StoreKit 2. We do not process or store credit card information.</li>
+                <li><strong>Entitlement tracking:</strong> We check your subscription status locally using Apple's StoreKit APIs to determine whether you have access to premium features.</li>
+            </ul>
+
+            <h3>5. Crash Reports</h3>
+            <p>We use Sentry for crash reporting in release builds. Crash reports contain:</p>
+            <ul>
+                <li>Device model, OS version, and app version</li>
+                <li>Stack traces and error messages</li>
+                <li><strong>No personal data:</strong> Crash reports do not contain your vocabulary, card content, or any identifying information.</li>
+            </ul>
+
+            <h3>6. Share Extension &amp; OCR</h3>
+            <p>Lexiom includes a Share Extension that can extract text from screenshots using Apple's on-device Vision framework.</p>
+            <ul>
+                <li><strong>Fully on-device:</strong> OCR processing happens entirely on your device. No images are uploaded to any server.</li>
+                <li><strong>Extracted text:</strong> The recognized text is passed to the main app for adding as a new card. It follows the same processing path described above.</li>
+            </ul>
+
+            <h2>Third-Party Services</h2>
+
+            <h3>Google AI (Gemini)</h3>
+            <ul>
+                <li><strong>Data processed:</strong> Word/phrase text and optional context sentences for flashcard enrichment.</li>
+                <li><strong>No personal data:</strong> Only vocabulary learning content is sent.</li>
+                <li><strong>Privacy:</strong> Processed under Google's Cloud AI terms. Not used to train models.</li>
+            </ul>
+
+            <h3>OpenAI (Text-to-Speech)</h3>
+            <ul>
+                <li><strong>Data processed:</strong> Short text strings (headwords and example sentences) for pronunciation audio generation.</li>
+                <li><strong>No personal data:</strong> Only vocabulary text is sent.</li>
+                <li><strong>Privacy:</strong> Processed under OpenAI's API terms.</li>
+            </ul>
+
+            <h3>Apple (iCloud &amp; StoreKit)</h3>
+            <ul>
+                <li><strong>iCloud:</strong> Card data and audio sync through your personal iCloud account.</li>
+                <li><strong>StoreKit:</strong> Subscription payments handled entirely by Apple.</li>
+            </ul>
+
+            <h3>Cloudflare (Backend Infrastructure)</h3>
+            <ul>
+                <li><strong>Our backend runs on Cloudflare Workers.</strong> It acts as a secure proxy between the app and AI services, holding API keys so they never appear on your device.</li>
+                <li><strong>No persistent storage of user data:</strong> The backend processes requests in real-time and does not maintain a database of user content.</li>
+            </ul>
+
+            <h3>Sentry (Crash Reporting)</h3>
+            <ul>
+                <li><strong>Release builds only:</strong> Crash reporting is disabled in debug builds.</li>
+                <li><strong>Anonymous:</strong> Reports contain technical diagnostics only, no user content.</li>
+            </ul>
+
+            <h2>How We Use Your Information</h2>
+            <ol>
+                <li><strong>Service provision:</strong> To generate AI-enriched flashcards and pronunciation audio for the words you add.</li>
+                <li><strong>Rate limiting:</strong> To prevent abuse of our AI processing services using anonymous device identifiers.</li>
+                <li><strong>App stability:</strong> To identify and fix crashes using anonymous crash reports.</li>
+            </ol>
+
+            <h2>Data Retention &amp; Deletion</h2>
+
+            <h3>Retention</h3>
+            <ul>
+                <li><strong>Card data:</strong> Stored on your device and in your iCloud account. We do not retain copies.</li>
+                <li><strong>AI requests:</strong> Processed in real-time and not stored on our servers.</li>
+                <li><strong>Crash reports:</strong> Retained by Sentry for 90 days for debugging purposes.</li>
+            </ul>
+
+            <h3>Data Removal</h3>
+            <p>You have full control over your data:</p>
+            <ul>
+                <li><strong>In-App deletion:</strong> Go to <strong>Settings &rarr; Delete All Data</strong> to permanently remove all cards and audio from your device and all synced devices.</li>
+                <li><strong>iCloud:</strong> Deleting data in the app removes it from iCloud sync as well.</li>
+                <li><strong>Device identifier:</strong> Deleting the app removes the Keychain-stored device identifier. Reinstalling generates a fresh one.</li>
+            </ul>
+
+            <h2>Data We Do NOT Collect</h2>
+            <div class="highlight">
+                <ul>
+                    <li>Names, email addresses, or phone numbers</li>
+                    <li>Location data</li>
+                    <li>Browsing history or tracking data</li>
+                    <li>Contacts or address book data</li>
+                    <li>Photos or camera data (OCR is on-device only)</li>
+                    <li>Advertising identifiers</li>
+                </ul>
+            </div>
+
+            <h2>Security Measures</h2>
+            <ul>
+                <li><strong>Encryption:</strong> HTTPS/TLS for all network communication.</li>
+                <li><strong>JWT authentication:</strong> Per-device tokens with 24-hour expiry, verified via Apple's AppTransaction.</li>
+                <li><strong>Keychain storage:</strong> Sensitive tokens stored in iOS Keychain (hardware-encrypted).</li>
+                <li><strong>Rate limiting:</strong> Per-device limits to prevent abuse (100 requests/hour).</li>
+                <li><strong>No API keys on device:</strong> All third-party API keys are stored securely on our backend.</li>
+            </ul>
+
+            <h2>Children's Privacy</h2>
+            <p>Lexiom is not intended for use by children under the age of 13. We do not knowingly collect personal information from children.</p>
+
+            <h2>Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time. Changes will be reflected by updating the "Last Updated" date at the top of this page. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
+
+            <h2>Contact Us</h2>
+            <p>If you have questions about this Privacy Policy or our data practices, please contact us at:</p>
+            <p><strong>Email:</strong> <a href="mailto:app.thedifferential@gmail.com">app.thedifferential@gmail.com</a><br>
+            <strong>Developer:</strong> The Differential</p>
+
+            <hr style="margin: 40px 0; border: none; border-top: 2px solid #e0e0e0;">
+
+            <p style="font-size: 0.9em; color: #666; text-align: center;">
+                <em>By using Lexiom, you consent to this Privacy Policy.</em>
+            </p>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 <a href="https://thedifferential.app">The Differential</a>. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>

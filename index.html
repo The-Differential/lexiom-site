@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lexiom - AI-powered vocabulary flashcards with three-track spaced repetition. Add words, get enriched cards, master vocabulary.">
+    <title>Lexiom - Master Vocabulary with AI-Powered Flashcards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f7;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+        }
+
+        header .tagline {
+            font-size: 1.4em;
+            opacity: 0.95;
+            font-weight: 300;
+            margin-bottom: 25px;
+        }
+
+        header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        main {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 25px 0;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            color: #333;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .track-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .track-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .track-card .track-number {
+            font-size: 2em;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .track-card h3 {
+            color: #333;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .track-card p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .highlight {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .how-it-works {
+            counter-reset: steps;
+        }
+
+        .how-it-works li {
+            margin-bottom: 12px;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin: 40px 0 10px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .cta-section p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .app-store-button {
+            display: inline-block;
+            background: #000;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: background 0.3s;
+        }
+
+        .app-store-button:hover {
+            background: #333;
+        }
+
+        .links-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .links-row a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.95em;
+        }
+
+        .links-row a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #666;
+        }
+
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 30px 20px;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+
+            header .tagline {
+                font-size: 1.1em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .track-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="https://thedifferential.app" class="back-link">&larr; The Differential</a>
+            <h1>Lexiom</h1>
+            <p class="tagline">Master vocabulary with AI-powered flashcards.</p>
+            <p class="subtitle">Add any word or phrase, get instantly enriched flashcards, and review with three-track spaced repetition that takes you from recognition to fluent production.</p>
+        </header>
+
+        <main>
+            <h2>Why Lexiom?</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">AI</div>
+                    <h3>AI-Enriched Cards</h3>
+                    <p>Add a word and Lexiom generates definitions, example sentences, cloze deletions, collocations, and morphology hints automatically.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">3x</div>
+                    <h3>Three-Track Learning</h3>
+                    <p>Go beyond recognition. Three independent review tracks take you from "I know this word" to "I use this word fluently."</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">SRS</div>
+                    <h3>FSRS Spaced Repetition</h3>
+                    <p>Powered by the FSRS algorithm, Lexiom schedules reviews at optimal intervals so you remember more with less effort.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">iCloud</div>
+                    <h3>Sync Everywhere</h3>
+                    <p>Cards and pronunciation audio sync seamlessly across all your devices via iCloud. Start on your iPhone, review on your iPad.</p>
+                </div>
+            </div>
+
+            <h2>Three Tracks to Mastery</h2>
+            <p>Most flashcard apps stop at recognition. Lexiom goes further with three independent review tracks that unlock progressively:</p>
+
+            <div class="track-cards">
+                <div class="track-card">
+                    <div class="track-number">1</div>
+                    <h3>Recognition</h3>
+                    <p>See the word, recall the meaning. Build passive vocabulary with micro-definitions and examples.</p>
+                </div>
+                <div class="track-card">
+                    <div class="track-number">2</div>
+                    <h3>Production</h3>
+                    <p>Fill in the blank. Cloze sentences test whether you can produce the word in context.</p>
+                </div>
+                <div class="track-card">
+                    <div class="track-number">3</div>
+                    <h3>Application</h3>
+                    <p>Use the word in a sentence. Real-world prompts with register examples build true fluency.</p>
+                </div>
+            </div>
+
+            <h2>How It Works</h2>
+            <ol class="how-it-works" style="margin-left: 20px; margin-bottom: 15px;">
+                <li><strong>Add a word</strong> &mdash; type it, paste from clipboard, or share from any app. Lexiom's Share Extension can even extract text from screenshots.</li>
+                <li><strong>AI enriches it</strong> &mdash; within seconds, you get a complete flashcard with definition, pronunciation audio, cloze sentence, collocations, and application examples.</li>
+                <li><strong>Review daily</strong> &mdash; the spaced repetition algorithm presents cards right when you're about to forget. Rate your recall and the schedule adapts.</li>
+                <li><strong>Graduate tracks</strong> &mdash; once you've mastered recognition, production cards unlock. Master those, and application cards appear. Each track has its own independent schedule.</li>
+            </ol>
+
+            <div class="highlight">
+                <p><strong>Native language hints:</strong> Set your native language in Settings and Lexiom will include a hidden translation hint on recognition cards &mdash; a safety net when you're stuck, not a crutch.</p>
+            </div>
+
+            <h2>Pronunciation Audio</h2>
+            <p>Every enriched card comes with natural-sounding pronunciation audio for the headword and example sentence, generated by OpenAI's latest text-to-speech. Choose from six voice options to find the one that suits your learning style. Audio syncs across all your devices via iCloud.</p>
+
+            <h2>Free to Start</h2>
+            <p>Lexiom includes 30 free AI enrichments. After that, a monthly subscription covers the ongoing AI processing costs for unlimited cards. Your existing cards and reviews always remain free.</p>
+
+            <div class="cta-section">
+                <p>Ready to build real vocabulary?</p>
+                <a href="#" class="app-store-button">Coming Soon on the App Store</a>
+                <div class="links-row">
+                    <a href="privacy/">Privacy Policy</a>
+                    <a href="mailto:app.thedifferential@gmail.com">Contact Support</a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 <a href="https://thedifferential.app">The Differential</a>. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
